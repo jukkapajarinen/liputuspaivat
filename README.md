@@ -1,6 +1,18 @@
 # Liputuspäivät
 
-Suomen viralliset ja vakiintuneet liputuspäivät HTML-kalenterissa.
+Suomen viralliset ja vakiintuneet liputuspäivät ICS-kalenterisyötteenä ja HTML-kalenterina.
+
+Syöte sisältää kuluvan ja seuraavan vuoden liputuspäivät. [GitHub Action](.github/workflows/update-ics.yml) ajaa generoinnin kerran kuukaudessa, joten `feed.ics`-tiedoston [URL:n](https://www.jukkapajarinen.com/liputuspaivat/feed.ics) voi lisätä esim. Google Kalenteriin.
+
+Syötteen voi generoida myös paikallisesti (Node.js 20+):
+
+```sh
+node scripts/generate-ics.js
+```
+
+Sivun kalenteri rakennetaan suoraan `feed.ics`-tiedostosta. Sivua voi katsella paikallisesti HTTP-palvelimen kautta (esim. `python3 -m http.server`).
+
+Syöte ja kalenteri eivät sisällä vaali- eikä presidentin virkaanastujaispäiviä, koska niiden ajankohta ei ole kiinteä.
 
 Viralliset liputuspäivät
 - 28.2. Kalevalan päivä eli suomalaisen kulttuurin päivä
